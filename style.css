@@ -1,0 +1,328 @@
+:root {
+	--bg-a: #07121f;
+	--bg-b: #10243a;
+	--card: #0f1a2b;
+	--text: #e5edf7;
+	--muted: #9cb2c9;
+	--accent: #32d8ff;
+	--accent-2: #ff8a5b;
+	--good: #8cff80;
+	--warn: #ffd166;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+	color: var(--text);
+	background:
+		radial-gradient(circle at 20% 15%, #1f3f66 0%, transparent 40%),
+		radial-gradient(circle at 80% 80%, #0f5d75 0%, transparent 35%),
+		linear-gradient(135deg, var(--bg-a), var(--bg-b));
+	padding: 24px;
+}
+
+.card {
+	width: min(680px, 100%);
+	background: color-mix(in srgb, var(--card) 88%, black);
+	border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+	border-radius: 18px;
+	padding: 28px;
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+	text-align: center;
+}
+
+h1 {
+	margin: 0 0 10px;
+	font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+	letter-spacing: 0.03em;
+}
+
+.hint {
+	margin: 0 0 20px;
+	color: var(--muted);
+}
+
+.stage {
+	height: 260px;
+	display: grid;
+	place-items: center;
+	border-radius: 14px;
+	background:
+		linear-gradient(to top, rgba(255, 255, 255, 0.08), transparent 50%),
+		repeating-linear-gradient(
+			90deg,
+			rgba(80, 200, 255, 0.05) 0,
+			rgba(80, 200, 255, 0.05) 2px,
+			transparent 2px,
+			transparent 10px
+		);
+	border: 1px solid rgba(50, 216, 255, 0.24);
+	margin-bottom: 16px;
+}
+
+.dancer {
+	position: relative;
+	width: 170px;
+	height: 200px;
+	filter: drop-shadow(0 0 12px rgba(50, 216, 255, 0.3));
+}
+
+.antenna,
+.head,
+.torso,
+.arm,
+.leg,
+.shadow {
+	position: absolute;
+	left: 50%;
+}
+
+.head,
+.torso,
+.arm,
+.leg {
+	background: linear-gradient(160deg, var(--accent), var(--accent-2));
+	border: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.antenna {
+	top: 6px;
+	width: 8px;
+	height: 20px;
+	transform: translateX(-50%);
+	background: rgba(255, 255, 255, 0.8);
+	border-radius: 10px;
+}
+
+.antenna::before {
+	content: "";
+	position: absolute;
+	top: -8px;
+	left: 50%;
+	width: 14px;
+	height: 14px;
+	transform: translateX(-50%);
+	border-radius: 50%;
+	background: var(--good);
+	box-shadow: 0 0 10px rgba(140, 255, 128, 0.8);
+}
+
+.head {
+	top: 22px;
+	width: 86px;
+	height: 62px;
+	transform: translateX(-50%);
+	border-radius: 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+}
+
+.torso {
+	top: 88px;
+	width: 72px;
+	height: 76px;
+	transform: translateX(-50%);
+	border-radius: 16px;
+	display: grid;
+	place-items: center;
+}
+
+.arm {
+	top: 92px;
+	width: 18px;
+	height: 70px;
+	border-radius: 999px;
+	transform-origin: top center;
+}
+
+.arm-left {
+	left: 35%;
+	transform: translateX(-50%) rotate(28deg);
+}
+
+.arm-right {
+	left: 65%;
+	transform: translateX(-50%) rotate(-28deg);
+}
+
+.leg {
+	top: 156px;
+	width: 20px;
+	height: 52px;
+	border-radius: 14px;
+	transform-origin: top center;
+}
+
+.leg-left {
+	left: 44%;
+	transform: translateX(-50%) rotate(8deg);
+}
+
+.leg-right {
+	left: 56%;
+	transform: translateX(-50%) rotate(-8deg);
+}
+
+.eye {
+	display: block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #06121d;
+	box-shadow: 0 0 6px rgba(6, 18, 29, 0.45);
+}
+
+.mouth {
+	position: absolute;
+	bottom: 10px;
+	left: 50%;
+	width: 24px;
+	height: 8px;
+	transform: translateX(-50%);
+	border-radius: 10px;
+	background: rgba(6, 18, 29, 0.8);
+}
+
+.core {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: rgba(140, 255, 128, 0.95);
+	box-shadow: 0 0 14px rgba(140, 255, 128, 0.8);
+}
+
+.shadow {
+	bottom: -3px;
+	width: 102px;
+	height: 14px;
+	transform: translateX(-50%);
+	background: rgba(0, 0, 0, 0.36);
+	border-radius: 50%;
+}
+
+.message {
+	margin: 0;
+	min-height: 1.5em;
+	color: var(--warn);
+}
+
+.secret {
+	margin: 14px 0 0;
+	font-size: 1.1rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--good);
+}
+
+.hidden {
+	display: none;
+}
+
+.dancer.dancing .head {
+	animation: bop 0.26s infinite alternate;
+}
+
+.dancer.dancing .torso {
+	animation: sway 0.26s infinite alternate;
+}
+
+.dancer.dancing .arm-left {
+	animation: armLeft 0.26s infinite alternate;
+}
+
+.dancer.dancing .arm-right {
+	animation: armRight 0.26s infinite alternate;
+}
+
+.dancer.dancing .leg-left {
+	animation: legLeft 0.26s infinite alternate;
+}
+
+.dancer.dancing .leg-right {
+	animation: legRight 0.26s infinite alternate;
+}
+
+.dancer.tap .head {
+	animation: tapHead 0.14s ease-out;
+}
+
+.dancer.tap .arm-left {
+	animation: tapArmLeft 0.14s ease-out;
+}
+
+.dancer.tap .arm-right {
+	animation: tapArmRight 0.14s ease-out;
+}
+
+.dancer.tap .shadow {
+	animation: shadowPulse 0.14s ease-out;
+}
+
+@keyframes bop {
+	from { transform: translateX(-50%) translateY(0); }
+	to { transform: translateX(-50%) translateY(-4px); }
+}
+
+@keyframes sway {
+	from { transform: translateX(-50%) rotate(-6deg); }
+	to { transform: translateX(-50%) rotate(6deg); }
+}
+
+@keyframes armLeft {
+	from { transform: translateX(-50%) rotate(-4deg); }
+	to { transform: translateX(-50%) rotate(58deg); }
+}
+
+@keyframes armRight {
+	from { transform: translateX(-50%) rotate(4deg); }
+	to { transform: translateX(-50%) rotate(-58deg); }
+}
+
+@keyframes legLeft {
+	from { transform: translateX(-50%) rotate(-6deg); }
+	to { transform: translateX(-50%) rotate(22deg); }
+}
+
+@keyframes legRight {
+	from { transform: translateX(-50%) rotate(6deg); }
+	to { transform: translateX(-50%) rotate(-22deg); }
+}
+
+@keyframes tapHead {
+	from { transform: translateX(-50%) translateY(0); }
+	to { transform: translateX(-50%) translateY(-6px); }
+}
+
+@keyframes tapArmLeft {
+	from { transform: translateX(-50%) rotate(28deg); }
+	to { transform: translateX(-50%) rotate(44deg); }
+}
+
+@keyframes tapArmRight {
+	from { transform: translateX(-50%) rotate(-28deg); }
+	to { transform: translateX(-50%) rotate(-44deg); }
+}
+
+@keyframes shadowPulse {
+	from { transform: translateX(-50%) scale(1); }
+	to { transform: translateX(-50%) scale(0.92); }
+}
+
+@media (max-width: 560px) {
+	.card {
+		padding: 20px;
+	}
+
+	.stage {
+		height: 220px;
+	}
+}

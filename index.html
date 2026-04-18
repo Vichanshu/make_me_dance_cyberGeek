@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Make me dance</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="card" aria-live="polite">
+		<h1>Arcade Relic</h1>
+		<p class="hint">Some old machines only respond to the right rhythm.</p>
+
+		<section class="stage" aria-label="pixel figure">
+			<div id="dancer" class="dancer" role="img" aria-label="mysterious figure">
+				<div class="antenna"></div>
+				<div class="head">
+					<span class="eye eye-left"></span>
+					<span class="eye eye-right"></span>
+					<span class="mouth"></span>
+				</div>
+				<div class="torso">
+					<span class="core"></span>
+				</div>
+				<div class="arm arm-left"></div>
+				<div class="arm arm-right"></div>
+				<div class="leg leg-left"></div>
+				<div class="leg leg-right"></div>
+				<div class="shadow"></div>
+			</div>
+		</section>
+
+		<p id="message" class="message">System idle.</p>
+		<p id="secret" class="secret hidden"></p>
+	</main>
+
+	<script src="scrip.obf.js"></script>
+</body>
+</html>
