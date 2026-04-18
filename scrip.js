@@ -11,7 +11,7 @@ const konamiCode = [
 	"a"
 ];
 
-const flagValue = "gee{k0h_nah_m3}";
+const flagValue = "geek{k0h_nah_m3}";
 
 const messageEl = document.getElementById("message");
 const secretEl = document.getElementById("secret");
